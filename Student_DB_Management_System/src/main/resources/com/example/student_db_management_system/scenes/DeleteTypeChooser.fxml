@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="700" prefWidth="1000" xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.student_db_management_system.client.controllers.DeleteTypeChooserController"
+            style="-fx-background-color: linear-gradient(to bottom right, #e6f0ff, #b3ccff);">
+
+    <children>
+        <Label layoutX="350" layoutY="100" text="Select Profile Type to Delete"
+               style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+
+        <Button layoutX="375" layoutY="200" text="Delete Student" prefWidth="250" prefHeight="60"
+                onAction="#deleteStudent"
+                style="-fx-font-size: 20px; -fx-background-color: #e74c3c; -fx-text-fill: white; -fx-background-radius: 20;" />
+
+        <Button layoutX="375" layoutY="300" text="Delete Teacher" prefWidth="250" prefHeight="60"
+                onAction="#deleteTeacher"
+                style="-fx-font-size: 20px; -fx-background-color: #e74c3c; -fx-text-fill: white; -fx-background-radius: 20;" />
+
+        <Button layoutX="30" layoutY="630" text="Back" onAction="#goBack" prefWidth="100" prefHeight="35"
+                style="-fx-font-size: 18px; -fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 20;" />
+    </children>
+</AnchorPane>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="700" prefWidth="1000" xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.student_db_management_system.client.controllers.AddStudent"
+            style="-fx-background-color: linear-gradient(to bottom right, #e6f0ff, #b3ccff);">
+
+    <children>
+
+        <Label layoutX="400" layoutY="20" text="Add New Student"
+               style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+
+        <!-- Left Column -->
+        <Label layoutX="50" layoutY="80" text="Student ID" style="-fx-font-size: 16px;" />
+        <TextField fx:id="idField" layoutX="50" layoutY="105" prefWidth="425" prefHeight="35"
+                   style="-fx-font-size: 18px; -fx-background-color: #E8F0FE; -fx-background-radius: 10;" />
+
+        <Label layoutX="50" layoutY="150" text="Name" style="-fx-font-size: 16px;" />
+        <TextField fx:id="nameField" layoutX="50" layoutY="175" prefWidth="425" prefHeight="35"
+                   style="-fx-font-size: 18px; -fx-background-color: #E8F0FE; -fx-background-radius: 10;" />
+
+        <Label layoutX="50" layoutY="220" text="Department" style="-fx-font-size: 16px;" />
+        <ComboBox fx:id="departmentComboBox" layoutX="50" layoutY="245" prefWidth="425" prefHeight="35"
+                  promptText="Select Department"
+                  style="-fx-font-size: 18px; -fx-background-radius: 10;" />
+
+        <Label layoutX="50" layoutY="290" text="Level" style="-fx-font-size: 16px;" />
+        <ComboBox fx:id="levelComboBox" layoutX="50" layoutY="315" prefWidth="425" prefHeight="35"
+                  style="-fx-font-size: 18px; -fx-background-radius: 10;" promptText="Select Level" />
+
+        <Label layoutX="50" layoutY="360" text="Term" style="-fx-font-size: 16px;" />
+        <ComboBox fx:id="termComboBox" layoutX="50" layoutY="385" prefWidth="425" prefHeight="35"
+                  style="-fx-font-size: 18px; -fx-background-radius: 10;" promptText="Select Term" />
+
+        <Label layoutX="50" layoutY="430" text="Session" style="-fx-font-size: 16px;" />
+        <ComboBox fx:id="sessionComboBox" layoutX="50" layoutY="455" prefWidth="425" prefHeight="35"
+                  style="-fx-font-size: 18px; -fx-background-radius: 10;" promptText="Select Session" />
+
+        <!-- Right Column -->
+        <Label layoutX="525" layoutY="80" text="Email" style="-fx-font-size: 16px;" />
+        <TextField fx:id="emailField" layoutX="525" layoutY="105" prefWidth="425" prefHeight="35"
+                   style="-fx-font-size: 18px; -fx-background-color: #E8F0FE; -fx-background-radius: 10;" />
+
+        <Label layoutX="525" layoutY="150" text="Password" style="-fx-font-size: 16px;" />
+        <TextField fx:id="passField" layoutX="525" layoutY="175" prefWidth="425" prefHeight="35"
+                   style="-fx-font-size: 18px; -fx-background-color: #E8F0FE; -fx-background-radius: 10;" />
+
+        <Label layoutX="525" layoutY="220" text="Hall" style="-fx-font-size: 16px;" />
+        <ComboBox fx:id="hallComboBox" layoutX="525" layoutY="245" prefWidth="425" prefHeight="35"
+                  style="-fx-font-size: 18px; -fx-background-radius: 10;" promptText="Select Hall" />
+
+        <Label layoutX="525" layoutY="290" text="Adviser" style="-fx-font-size: 16px;" />
+        <TextField fx:id="adviserField" layoutX="525" layoutY="315" prefWidth="425" prefHeight="35"
+                   style="-fx-font-size: 18px; -fx-background-color: #E8F0FE; -fx-background-radius: 10;" />
+
+        <CheckBox fx:id="residentCheckBox" layoutX="50" layoutY="510" text="Resident?"
+                  style="-fx-font-size: 18px;" />
+
+        <Label fx:id="notification" layoutX="400" layoutY="550"
+               style="-fx-text-fill: red; -fx-font-size: 18px; -fx-font-weight: bold;" />
+
+        <Button layoutX="380" layoutY="600" text="Add Student" onAction="#handleAddStudent" prefWidth="240" prefHeight="45"
+                style="-fx-font-size: 18px; -fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 20;" />
+
+        <!-- Moved Back button slightly up -->
+        <Button layoutX="30" layoutY="630" text="Back" onAction="#back" prefWidth="100" prefHeight="35"
+                style="-fx-font-size: 18px; -fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 20;" />
+
+    </children>
+</AnchorPane>

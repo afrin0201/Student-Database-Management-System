@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="700.0" prefWidth="1000.0"
+            xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.student_db_management_system.client.controllers.TeacherDashboardController"
+            style="-fx-background-color: linear-gradient(to bottom right, #e6f0ff, #b3ccff);">
+
+    <!-- Sidebar -->
+    <AnchorPane layoutX="0" layoutY="0" prefHeight="700" prefWidth="200"
+                style="-fx-background-color: linear-gradient(to bottom right, #e6f0ff, #b3ccff); -fx-border-width: 0 1 0 0; -fx-border-color: #ccc;">
+        <VBox alignment="TOP_CENTER" layoutX="0" layoutY="50" prefWidth="200" spacing="15">
+            <Button onAction="#Profile" prefHeight="50" prefWidth="180"
+                    style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 60; -fx-font-size: 18px;"
+                    text="Profile" />
+
+            <Button prefHeight="50" prefWidth="180"
+                    style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 60; -fx-font-size: 18px;"
+                    text="Assigned Courses" />
+
+            <Button onAction="#changePassword" prefHeight="50" prefWidth="180"
+                    style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 60; -fx-font-size: 18px;"
+                    text="Change Password" />
+        </VBox>
+
+
+        <Button layoutX="40" layoutY="640" onAction="#Logout" prefHeight="40" prefWidth="100"
+                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 60; -fx-font-size: 18px;"
+                text="Log Out" />
+    </AnchorPane>
+
+    <!-- Main Content Area -->
+    <AnchorPane layoutX="200" layoutY="0" prefHeight="700" prefWidth="800"
+                style="-fx-background-color: linear-gradient(to bottom right, #e6f0ff, #b3ccff);">
+        <HBox layoutX="50" layoutY="50" spacing="30">
+            <!-- Teacher Image -->
+            <ImageView fx:id="image" fitHeight="250" fitWidth="220" pickOnBounds="true" preserveRatio="true">
+                <effect>
+                    <DropShadow color="#00000066" radius="10" />
+                </effect>
+            </ImageView>
+
+            <!-- Info Display -->
+            <VBox spacing="15">
+                <HBox spacing="10">
+                    <Label style="-fx-text-fill: #333;" text="Name:">
+                        <font><Font size="18.0"/></font>
+                    </Label>
+                    <Label fx:id="name" style="-fx-text-fill: #1a237e; -fx-font-weight: bold;" text="Loading...">
+                        <font><Font size="18.0"/></font>
+                    </Label>
+                </HBox>
+
+                <HBox spacing="10">
+                    <Label style="-fx-text-fill: #333;" text="Department:">
+                        <font><Font size="18.0"/></font>
+                    </Label>
+                    <Label fx:id="department" style="-fx-text-fill: #1a237e; -fx-font-weight: bold;" text="Loading...">
+                        <font><Font size="18.0"/></font>
+                    </Label>
+                </HBox>
+            </VBox>
+        </HBox>
+    </AnchorPane>
+
+</AnchorPane>

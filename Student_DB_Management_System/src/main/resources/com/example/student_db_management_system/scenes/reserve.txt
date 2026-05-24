@@ -1,0 +1,196 @@
+package com.example.student_db_management_system.client.controllers;
+
+import com.example.student_db_management_system.shared.Admin;
+import com.example.student_db_management_system.shared.Student;
+import javafx.application.Platform;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
+
+import java.io.IOException;
+import java.time.LocalDate;
+
+public class AddStudent extends AdminController {
+
+    @FXML
+    private TextField idField, nameField, deptField, emailField, passField, sessionField, hallField, adviserField;
+    @FXML
+    private TextField levelField, termField;
+    @FXML
+    private CheckBox residentCheckBox;
+    @FXML
+    private Label notification;
+
+    private Admin admin;
+
+    public void init() {
+        admin = client.admin;
+
+        // Register listener to handle async server responses about student addition
+        client.readThreadClientAdmin.setStudentAddResponseListener(response -> {
+            Platform.runLater(() -> {
+                if ("exists".equals(response)) {
+                    notification.setText("Student with this ID already exists.");
+                } else if ("success".equals(response)) {
+                    notification.setText("Student added successfully.");
+                    clearFields();
+                } else {
+                    notification.setText("Unexpected server response.");
+                }
+            });
+        });
+    }
+
+    @FXML
+    private void handleAddStudent(ActionEvent actionEvent) {
+        String id = idField.getText().trim();
+        String name = nameField.getText().trim();
+        String dept = deptField.getText().trim();
+        String email = emailField.getText().trim();
+        String pass = passField.getText().trim();
+        String session = sessionField.getText().trim();
+        String hall = hallField.getText().trim();
+        String adviser = adviserField.getText().trim();
+        String levelText = levelField.getText().trim();
+        String termText = termField.getText().trim();
+        boolean isResident = residentCheckBox.isSelected();
+
+        if (id.isEmpty() || name.isEmpty() || dept.isEmpty() || pass.isEmpty() || levelText.isEmpty() || termText.isEmpty()) {
+            notification.setText("Please fill all required fields.");
+            return;
+        }
+
+        if (!email.matches("^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$")) {
+            notification.setText("Invalid email format.");
+            return;
+        }
+
+        int level, term;
+        try {
+            level = Integer.parseInt(levelText);
+            term = Integer.parseInt(termText);
+        } catch (NumberFormatException e) {
+            notification.setText("Level and Term must be numbers.");
+            return;
+        }
+
+        Student student = new Student();
+        student.setUsername(id);
+        student.setPassword(pass);
+        student.setName(name);
+        student.setDepartment(dept);
+        student.setEmail(email);
+        student.setSession(session);
+        student.setHall(hall);
+        student.setAdviser(adviser);
+        student.setLevel(level);
+        student.setTerm(term);
+        student.setResident(isResident);
+        student.setDateOfBirth(LocalDate.of(2000, 1, 1));
+
+        try {
+            client.networkUtil.write(student);
+            notification.setText("Adding student...");
+        } catch (Exception e) {
+            notification.setText("Failed to communicate with server.");
+            e.printStackTrace();
+        }
+    }
+
+    private void clearFields() {
+        idField.clear();
+        nameField.clear();
+        deptField.clear();
+        emailField.clear();
+        passField.clear();
+        sessionField.clear();
+        hallField.clear();
+        adviserField.clear();
+        levelField.clear();
+        termField.clear();
+        residentCheckBox.setSelected(false);
+    }
+
+    @FXML
+    public void back(ActionEvent actionEvent) throws IOException {
+        client.ui.back();
+        client.updateScene();
+    }
+}
+
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="700" prefWidth="1000" xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.student_db_management_system.client.controllers.AddStudent"
+            style="-fx-background-color: linear-gradient(to bottom right, #e6f0ff, #b3ccff);">
+
+    <children>
+
+        <!-- Title -->
+        <Label layoutX="400" layoutY="20" text="Add New Student"
+               style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" />
+
+        <!-- Left Column -->
+        <Label layoutX="50" layoutY="80" text="Student ID" style="-fx-font-size: 16px;" />
+        <TextField fx:id="idField" layoutX="50" layoutY="105" prefWidth="425" prefHeight="35"
+                   style="-fx-font-size: 18px; -fx-background-color: #E8F0FE; -fx-background-radius: 10;" />
+
+        <Label layoutX="50" layoutY="150" text="Name" style="-fx-font-size: 16px;" />
+        <TextField fx:id="nameField" layoutX="50" layoutY="175" prefWidth="425" prefHeight="35"
+                   style="-fx-font-size: 18px; -fx-background-color: #E8F0FE; -fx-background-radius: 10;" />
+
+        <Label layoutX="50" layoutY="220" text="Department" style="-fx-font-size: 16px;" />
+        <TextField fx:id="deptField" layoutX="50" layoutY="245" prefWidth="425" prefHeight="35"
+                   style="-fx-font-size: 18px; -fx-background-color: #E8F0FE; -fx-background-radius: 10;" />
+
+        <Label layoutX="50" layoutY="290" text="Level" style="-fx-font-size: 16px;" />
+        <TextField fx:id="levelField" layoutX="50" layoutY="315" prefWidth="425" prefHeight="35"
+                   style="-fx-font-size: 18px; -fx-background-color: #E8F0FE; -fx-background-radius: 10;" />
+
+        <Label layoutX="50" layoutY="360" text="Term" style="-fx-font-size: 16px;" />
+        <TextField fx:id="termField" layoutX="50" layoutY="385" prefWidth="425" prefHeight="35"
+                   style="-fx-font-size: 18px; -fx-background-color: #E8F0FE; -fx-background-radius: 10;" />
+
+        <!-- Right Column -->
+        <Label layoutX="525" layoutY="80" text="Email" style="-fx-font-size: 16px;" />
+        <TextField fx:id="emailField" layoutX="525" layoutY="105" prefWidth="425" prefHeight="35"
+                   style="-fx-font-size: 18px; -fx-background-color: #E8F0FE; -fx-background-radius: 10;" />
+
+        <Label layoutX="525" layoutY="150" text="Password" style="-fx-font-size: 16px;" />
+        <TextField fx:id="passField" layoutX="525" layoutY="175" prefWidth="425" prefHeight="35"
+                   style="-fx-font-size: 18px; -fx-background-color: #E8F0FE; -fx-background-radius: 10;" />
+
+        <Label layoutX="525" layoutY="220" text="Session" style="-fx-font-size: 16px;" />
+        <TextField fx:id="sessionField" layoutX="525" layoutY="245" prefWidth="425" prefHeight="35"
+                   style="-fx-font-size: 18px; -fx-background-color: #E8F0FE; -fx-background-radius: 10;" />
+
+        <Label layoutX="525" layoutY="290" text="Hall" style="-fx-font-size: 16px;" />
+        <TextField fx:id="hallField" layoutX="525" layoutY="315" prefWidth="425" prefHeight="35"
+                   style="-fx-font-size: 18px; -fx-background-color: #E8F0FE; -fx-background-radius: 10;" />
+
+        <Label layoutX="525" layoutY="360" text="Adviser" style="-fx-font-size: 16px;" />
+        <TextField fx:id="adviserField" layoutX="525" layoutY="385" prefWidth="425" prefHeight="35"
+                   style="-fx-font-size: 18px; -fx-background-color: #E8F0FE; -fx-background-radius: 10;" />
+
+        <CheckBox fx:id="residentCheckBox" layoutX="50" layoutY="440" text="Resident?"
+                  style="-fx-font-size: 18px;" />
+
+        <!-- Notification -->
+        <Label fx:id="notification" layoutX="400" layoutY="460"
+               style="-fx-text-fill: red; -fx-font-size: 18px; -fx-font-weight: bold;" />
+
+        <!-- Buttons -->
+        <Button layoutX="380" layoutY="510" text="Add Student" onAction="#handleAddStudent" prefWidth="240" prefHeight="45"
+                style="-fx-font-size: 18px; -fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 20;" />
+
+        <Button layoutX="30" layoutY="620" text="Back" onAction="#back" prefWidth="100" prefHeight="35"
+                style="-fx-font-size: 18px; -fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 20;" />
+
+    </children>
+</AnchorPane>

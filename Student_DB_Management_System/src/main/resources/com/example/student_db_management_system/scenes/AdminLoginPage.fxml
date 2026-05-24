@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="700.0" prefWidth="1000.0"
+            xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.student_db_management_system.client.controllers.AdminLoginPageController"
+            style="-fx-background-color: linear-gradient(to bottom right, #e6f0ff, #b3ccff);">
+
+    <children>
+
+        <!-- Welcome Label -->
+        <Label layoutX="380.0" layoutY="60.0" text="Welcome, Admin!" style="-fx-text-fill: #2c3e50;">
+            <font>
+                <Font name="Arial Bold" size="32.0" />
+            </font>
+        </Label>
+
+        <!-- Username -->
+        <Label layoutX="320.0" layoutY="153.0" prefHeight="34.0" prefWidth="117.0" text="USERNAME:"
+               style="-fx-text-fill: #333;">
+            <font>
+                <Font size="20.0" />
+            </font>
+        </Label>
+        <TextField fx:id="textField" layoutX="438.0" layoutY="153.0" prefHeight="40.0" prefWidth="220.0"
+                   style="-fx-background-radius: 20; -fx-border-color: #ccc; -fx-border-radius: 20;" />
+
+        <!-- Password -->
+        <Label layoutX="320.0" layoutY="211.0" prefHeight="34.0" prefWidth="117.0" text="PASSWORD:"
+               style="-fx-text-fill: #333;">
+            <font>
+                <Font size="20.0" />
+            </font>
+        </Label>
+        <PasswordField fx:id="passwordField" layoutX="438.0" layoutY="211.0" prefHeight="40.0" prefWidth="220.0"
+                       style="-fx-background-radius: 20; -fx-border-color: #ccc; -fx-border-radius: 20;" />
+        <TextField fx:id="visiblePasswordField" layoutX="438.0" layoutY="211.0" prefHeight="40.0" prefWidth="220.0"
+                   style="-fx-background-radius: 20; -fx-border-color: #ccc; -fx-border-radius: 20;"
+                   visible="false" managed="false" />
+
+        <!-- Show Password Checkbox -->
+        <CheckBox fx:id="showPasswordCheckBox" layoutX="438.0" layoutY="261.0" text="Show Password"
+                  onAction="#togglePasswordVisibility" style="-fx-font-size: 14px; -fx-text-fill: #444;" />
+
+        <!-- Error Message -->
+        <Label fx:id="errorMessage" layoutX="320.0" layoutY="293.0" prefHeight="18.0" prefWidth="299.0"
+               style="-fx-text-fill: red; -fx-font-size: 14;" />
+
+        <!-- Buttons -->
+
+        <!-- Login -->
+        <Button layoutX="420.0" layoutY="346.0" prefWidth="120.0" prefHeight="40.0" mnemonicParsing="false" text="Login"
+                onAction="#Login"
+                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 16px; -fx-background-radius: 20;">
+            <effect>
+                <DropShadow radius="5" color="#00000055"/>
+            </effect>
+        </Button>
+
+        <!-- Reset -->
+        <Button layoutX="570.0" layoutY="346.0" prefWidth="120.0" prefHeight="40.0" mnemonicParsing="false" text="Reset"
+                onAction="#Reset"
+                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 16px; -fx-background-radius: 20;">
+            <effect>
+                <DropShadow radius="5" color="#00000055"/>
+            </effect>
+        </Button>
+
+        <!-- Back -->
+        <Button layoutX="30.0" layoutY="620.0" prefWidth="80.0" prefHeight="40.0" text="⟵ Back"
+                onAction="#Back"
+                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 14px; -fx-background-radius: 20;">
+            <effect>
+                <DropShadow radius="5" color="#00000055"/>
+            </effect>
+        </Button>
+
+    </children>
+</AnchorPane>

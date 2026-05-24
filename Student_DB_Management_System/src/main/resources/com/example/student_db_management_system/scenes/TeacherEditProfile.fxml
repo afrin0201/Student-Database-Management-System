@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="700.0" prefWidth="1000.0"
+            xmlns="http://javafx.com/javafx/17.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.student_db_management_system.client.controllers.TeacherEditProfileController"
+            style="-fx-background-color: linear-gradient(to bottom right, #e6f0ff, #b3ccff);">
+
+    <children>
+        <HBox layoutX="20" layoutY="50" spacing="40" prefWidth="960" prefHeight="600" AnchorPane.topAnchor="50" AnchorPane.leftAnchor="20" AnchorPane.rightAnchor="20" AnchorPane.bottomAnchor="80">
+
+            <!-- LEFT PANEL -->
+            <VBox spacing="20" prefWidth="300" style="-fx-background-color: #d0e0ff; -fx-padding: 20; -fx-background-radius: 15;">
+                <ImageView fx:id="profileImageView" fitWidth="200" fitHeight="200" preserveRatio="true" style="-fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 10, 0, 0, 0);"/>
+
+                <Label text="Username:" style="-fx-font-weight: bold; -fx-font-size: 16px;" />
+                <Label fx:id="usernameLabel" style="-fx-font-size: 16px;" />
+
+                <Label text="Name:" style="-fx-font-weight: bold; -fx-font-size: 16px;" />
+                <Label fx:id="nameLabel" style="-fx-font-size: 16px;" />
+
+                <Label text="Teacher ID:" style="-fx-font-weight: bold; -fx-font-size: 16px;" />
+                <Label fx:id="teacherIdLabel" style="-fx-font-size: 16px;" />
+
+                <Label text="Gender:" style="-fx-font-weight: bold; -fx-font-size: 16px;" />
+                <Label fx:id="genderLabel" style="-fx-font-size: 16px;" />
+            </VBox>
+
+            <!-- RIGHT PANEL -->
+            <VBox spacing="15" prefWidth="600" style="-fx-background-color: #ffffffcc; -fx-padding: 20; -fx-background-radius: 15;">
+
+                <GridPane hgap="15" vgap="15">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="30"/>
+                        <ColumnConstraints percentWidth="70"/>
+                    </columnConstraints>
+
+                    <!-- Email -->
+                    <Label text="Email:" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-size: 16px;" />
+                    <TextField fx:id="emailTextField" GridPane.rowIndex="0" GridPane.columnIndex="1" prefHeight="30" style="-fx-font-size: 16px;"/>
+
+                    <!-- Phone -->
+                    <Label text="Phone:" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-font-size: 16px;" />
+                    <TextField fx:id="phoneTextField" GridPane.rowIndex="1" GridPane.columnIndex="1" prefHeight="30" style="-fx-font-size: 16px;"/>
+
+                    <!-- Address -->
+                    <Label text="Address:" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-font-size: 16px;" />
+                    <TextField fx:id="addressTextField" GridPane.rowIndex="2" GridPane.columnIndex="1" prefHeight="30" style="-fx-font-size: 16px;"/>
+
+                    <!-- National ID -->
+                    <Label text="National ID:" GridPane.rowIndex="3" GridPane.columnIndex="0" style="-fx-font-size: 16px;" />
+                    <TextField fx:id="nationalIdTextField" GridPane.rowIndex="3" GridPane.columnIndex="1" prefHeight="30" style="-fx-font-size: 16px;"/>
+
+                    <!-- Blood Group -->
+                    <Label text="Blood Group:" GridPane.rowIndex="4" GridPane.columnIndex="0" style="-fx-font-size: 16px;" />
+                    <TextField fx:id="bloodGroupTextField" GridPane.rowIndex="4" GridPane.columnIndex="1" prefHeight="30" style="-fx-font-size: 16px;"/>
+
+                    <!-- Date of Birth -->
+                    <Label text="Date of Birth:" GridPane.rowIndex="5" GridPane.columnIndex="0" style="-fx-font-size: 16px;" />
+                    <DatePicker fx:id="dobDatePicker" GridPane.rowIndex="5" GridPane.columnIndex="1" prefHeight="30" style="-fx-font-size: 16px;"/>
+
+                    <!-- Joining Date -->
+                    <Label text="Joining Date:" GridPane.rowIndex="6" GridPane.columnIndex="0" style="-fx-font-size: 16px;" />
+                    <DatePicker fx:id="joiningDatePicker" GridPane.rowIndex="6" GridPane.columnIndex="1" prefHeight="30" style="-fx-font-size: 16px;"/>
+
+                    <!-- Research Interest -->
+                    <Label text="Research Interest:" GridPane.rowIndex="7" GridPane.columnIndex="0" style="-fx-font-size: 16px;" />
+                    <TextField fx:id="researchInterestTextField" GridPane.rowIndex="7" GridPane.columnIndex="1" prefHeight="30" style="-fx-font-size: 16px;"/>
+
+                    <!-- Personal Website -->
+                    <Label text="Personal Website:" GridPane.rowIndex="8" GridPane.columnIndex="0" style="-fx-font-size: 16px;" />
+                    <TextField fx:id="personalWebsiteTextField" GridPane.rowIndex="8" GridPane.columnIndex="1" prefHeight="30" style="-fx-font-size: 16px;"/>
+                </GridPane>
+
+                <!-- Buttons -->
+                <HBox spacing="20" alignment="center" style="-fx-padding: 20 0 0 0;">
+                    <Button text="Save" onAction="#saveChanges" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 16px;" prefWidth="100" prefHeight="35"/>
+                    <Button text="Reset" onAction="#reset" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-size: 16px;" prefWidth="100" prefHeight="35"/>
+                    <Button text="Back" onAction="#back" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-size: 16px;" prefWidth="100" prefHeight="35"/>
+                </HBox>
+            </VBox>
+        </HBox>
+    </children>
+</AnchorPane>

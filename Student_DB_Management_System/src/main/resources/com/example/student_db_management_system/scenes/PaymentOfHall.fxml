@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="700.0" prefWidth="1000.0" style="-fx-background-color: linear-gradient(to bottom, #e0f7fa, #ffffff);" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.student_db_management_system.client.controllers.PaymentOfHallController">
+    <children>
+
+        <!-- Title -->
+        <Label layoutX="350.0" layoutY="50.0" prefHeight="50.0" prefWidth="300.0" style="-fx-text-fill: #2c3e50; -fx-alignment: center;" text="Hall Payment">
+            <font>
+                <Font name="System Bold" size="28" />
+            </font>
+        </Label>
+
+        <!-- Bank AC -->
+        <Label layoutX="316.0" layoutY="192.0" prefHeight="26.0" prefWidth="138.0" style="-fx-text-fill: #34495e;" text="Bank AC:">
+            <font>
+                <Font name="System Bold" size="16" />
+            </font>
+        </Label>
+
+        <Label fx:id="AC" layoutX="473.0" layoutY="192.0" style="-fx-text-fill: #2c3e50;" text="--">
+            <font>
+                <Font name="System" size="16" />
+            </font>
+        </Label>
+
+        <!-- Total Dues -->
+        <Label layoutX="316.0" layoutY="251.0" prefHeight="26.0" prefWidth="138.0" style="-fx-text-fill: #34495e;" text="Total Dues:">
+            <font>
+                <Font name="System Bold" size="16" />
+            </font>
+        </Label>
+
+        <Label fx:id="totalDues" layoutX="473.0" layoutY="251.0" style="-fx-text-fill: #2c3e50;" text="--">
+            <font>
+                <Font name="System" size="16" />
+            </font>
+        </Label>
+
+        <!-- Current Balance -->
+        <Label layoutX="316.0" layoutY="278.0" prefHeight="26.0" prefWidth="138.0" style="-fx-text-fill: #34495e;" text="Current Balance:">
+            <font>
+                <Font name="System Bold" size="16" />
+            </font>
+        </Label>
+
+        <Label fx:id="currentBalance" layoutX="473.0" layoutY="278.0" style="-fx-text-fill: #2c3e50;" text="--">
+            <font>
+                <Font name="System" size="16" />
+            </font>
+        </Label>
+
+        <!-- Status / Info -->
+        <Label fx:id="label" layoutX="316.0" layoutY="331.0" prefHeight="26.0" prefWidth="367.0" style="-fx-text-fill: #e74c3c;" text="">
+            <font>
+                <Font name="System" size="14" />
+            </font>
+        </Label>
+
+        <!-- Pay Button -->
+        <Button layoutX="444.0" layoutY="388.0" onAction="#Pay" prefHeight="35" prefWidth="100" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 14px; -fx-background-radius: 8;" text="Pay" />
+
+        <!-- Back Button -->
+        <Button layoutX="859.0" layoutY="617.0" onAction="#Back" prefHeight="30" prefWidth="80" style="-fx-background-color: #7f8c8d; -fx-text-fill: white; -fx-background-radius: 5;" text="Back" />
+
+    </children>
+</AnchorPane>

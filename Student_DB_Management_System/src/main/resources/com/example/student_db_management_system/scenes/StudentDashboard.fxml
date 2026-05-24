@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="700.0" prefWidth="1000.0" style="-fx-background-color: linear-gradient(to bottom right, #f0f4ff, #dfe8ff);" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.student_db_management_system.client.controllers.StudentDashboardController">
+
+   <!-- Left Navigation Panel -->
+   <AnchorPane layoutX="0" layoutY="0" prefHeight="700" prefWidth="200" style="-fx-background-color: #2c3e50;">
+      <VBox alignment="TOP_CENTER" layoutX="0" layoutY="50" prefWidth="200" spacing="15">
+         <Button onAction="#Profile" prefHeight="40" prefWidth="160" style="-fx-background-color: #4A90E2; -fx-text-fill: white; -fx-background-radius: 5;" text="Profile" />
+         <Button onAction="#result" prefHeight="40" prefWidth="160" style="-fx-background-color: #4A90E2; -fx-text-fill: white; -fx-background-radius: 5;" text="Result" />
+         <Button onAction="#course" prefHeight="40" prefWidth="160" style="-fx-background-color: #4A90E2; -fx-text-fill: white; -fx-background-radius: 5;" text="Course" />
+         <Button onAction="#payment" prefHeight="40" prefWidth="160" style="-fx-background-color: #4A90E2; -fx-text-fill: white; -fx-background-radius: 5;" text="Payment" />
+         <Button onAction="#changePassword" prefHeight="40" prefWidth="160" style="-fx-background-color: #4A90E2; -fx-text-fill: white; -fx-background-radius: 5;" text="Change Password" />
+         <Button prefHeight="40" prefWidth="160" style="-fx-background-color: #4A90E2; -fx-text-fill: white; -fx-background-radius: 5;" text="My Adviser" />
+      </VBox>
+
+      <!-- Corrected Log Out button -->
+      <Button layoutX="60" layoutY="640" onAction="#Logout" prefHeight="30" prefWidth="80" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-background-radius: 5;" text="Log Out" />
+   </AnchorPane>
+
+   <!-- Main Content -->
+   <AnchorPane layoutX="200" layoutY="0" prefHeight="700" prefWidth="800">
+      <HBox layoutX="50" layoutY="50" spacing="30">
+         <!-- Image -->
+         <ImageView fx:id="image" fitHeight="250" fitWidth="220" pickOnBounds="true" preserveRatio="true">
+            <effect>
+               <DropShadow color="#00000066" radius="10" />
+            </effect>
+         </ImageView>
+
+         <!-- Info -->
+         <VBox spacing="15">
+            <HBox spacing="10">
+               <Label style="-fx-text-fill: #333;" text="Name:">
+                  <font><Font size="18.0" /></font>
+               </Label>
+               <Label fx:id="name" style="-fx-text-fill: #1a237e; -fx-font-weight: bold;" text="Al Shahriar Alif">
+                  <font><Font size="18.0" /></font>
+               </Label>
+            </HBox>
+
+            <HBox spacing="10">
+               <Label style="-fx-text-fill: #333;" text="Student No:">
+                  <font><Font size="18.0" /></font>
+               </Label>
+               <Label fx:id="studentNo" style="-fx-text-fill: #1a237e; -fx-font-weight: bold;" text="2305157">
+                  <font><Font size="18.0" /></font>
+               </Label>
+            </HBox>
+
+            <HBox spacing="10">
+               <Label style="-fx-text-fill: #333;" text="Department of">
+                  <font><Font size="18.0" /></font>
+               </Label>
+               <Label fx:id="department" style="-fx-text-fill: #1a237e; -fx-font-weight: bold;" text="Computer Science And Engineering">
+                  <font><Font size="18.0" /></font>
+               </Label>
+            </HBox>
+
+            <HBox spacing="10">
+               <Label style="-fx-text-fill: #333;" text="Level:">
+                  <font><Font size="18.0" /></font>
+               </Label>
+               <Label fx:id="level" style="-fx-text-fill: #1a237e; -fx-font-weight: bold;" text="1">
+                  <font><Font size="18.0" /></font>
+               </Label>
+               <Label style="-fx-text-fill: #333;" text="Term:">
+                  <font><Font size="18.0" /></font>
+               </Label>
+               <Label fx:id="term" style="-fx-text-fill: #1a237e; -fx-font-weight: bold;" text="2">
+                  <font><Font size="18.0" /></font>
+               </Label>
+            </HBox>
+
+            <HBox spacing="10">
+               <Label style="-fx-text-fill: #333;" text="Session:">
+                  <font><Font size="18.0" /></font>
+               </Label>
+               <Label fx:id="session" style="-fx-text-fill: #1a237e; -fx-font-weight: bold;" text="2023-24">
+                  <font><Font size="18.0" /></font>
+               </Label>
+            </HBox>
+
+            <HBox spacing="10">
+               <Label style="-fx-text-fill: #333;" text="Hall:">
+                  <font><Font size="18.0" /></font>
+               </Label>
+               <Label fx:id="hall" style="-fx-text-fill: #1a237e; -fx-font-weight: bold;" text="Titumir Hall (Resident)">
+                  <font><Font size="18.0" /></font>
+               </Label>
+            </HBox>
+         </VBox>
+      </HBox>
+   </AnchorPane>
+
+</AnchorPane>
